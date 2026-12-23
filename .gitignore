@@ -1,0 +1,10 @@
+clonador-de-voz/modelos/*
+!clonador-de-voz/modelos/.gitkeep
+clonador-de-voz/saidas/*
+!clonador-de-voz/saidas/.gitkeep
+clonador-de-voz/vozes/*.wav
+clonador-de-voz/.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/

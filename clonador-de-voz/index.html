@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clonador de Voz Local</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181c26;
+      --card-2: #1f2533;
+      --border: #2c3447;
+      --text: #eef2f9;
+      --muted: #98a4bc;
+      --accent: #5b8cff;
+      --accent-hover: #4778f2;
+      --green: #2ecc71;
+      --yellow: #f1c40f;
+      --red: #ff5c6c;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .title-area h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+    .title-area p {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .engine-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ready { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.starting { background: var(--yellow); animation: pulse 1s infinite; }
+    .dot.error { background: var(--red); }
+    @keyframes pulse { 50% { opacity: 0.35; } }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 92px; }
+    .field { margin-bottom: 13px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    button:hover:not(:disabled) { background: var(--accent-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    button.secondary:hover:not(:disabled) { background: #293145; }
+    button.danger { background: #c0392b; }
+    button.danger:hover:not(:disabled) { background: #a53125; }
+    button.sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert.ok { background: rgba(46, 204, 113, 0.14); border: 1px solid rgba(46, 204, 113, 0.4); color: #9cf0be; }
+    .alert.err { background: rgba(255, 92, 108, 0.14); border: 1px solid rgba(255, 92, 108, 0.45); color: #ffb3bb; }
+    .alert.info { background: rgba(91, 140, 255, 0.14); border: 1px solid rgba(91, 140, 255, 0.4); color: #c4d7ff; }
+
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      background: var(--card-2);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--accent); }
+    .dropzone input { display: none; }
+    .file-name {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #c4d7ff;
+      word-break: break-all;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 290px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .item-title { font-weight: 600; font-size: 0.9rem; }
+    .item-meta { font-size: 0.78rem; color: var(--muted); }
+    audio { width: 100%; height: 34px; margin-top: 2px; }
+    a.dl {
+      color: #9ec0ff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    a.dl:hover { text-decoration: underline; }
+    .inline-actions { display: flex; gap: 8px; align-items: center; }
+    .empty { color: var(--muted); font-size: 0.86rem; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-area">
+        <h1>Clonador de Voz Local</h1>
+        <p id="sysInfo">KoboldCpp + Qwen3-TTS &bull; 100% offline</p>
+      </div>
+      <div class="engine-bar">
+        <span class="badge"><span id="statusDot" class="dot"></span><span id="statusText">Verificando...</span></span>
+        <select id="engineModel" style="width:auto; min-width:210px;" title="Modelo GGUF"></select>
+        <select id="engineMode" style="width:auto;" title="Modo de execução">
+          <option value="gpu">GPU (Vulkan)</option>
+          <option value="cpu">CPU</option>
+        </select>
+        <button id="btnStart" onclick="startEngine()">Iniciar Motor</button>
+        <button id="btnStop" class="danger" onclick="stopEngine()" style="display:none;">Parar</button>
+      </div>
+    </header>
+
+    <div id="globalAlert" class="alert"></div>
+
+    <div class="grid">
+      <!-- ESQUERDA: CADASTRAR VOZ -->
+      <section class="card">
+        <h2>
+          <span>1. Cadastrar Voz de Referência</span>
+          <button class="secondary sm" onclick="openFolder('vozes')">Abrir pasta vozes/</button>
+        </h2>
+
+        <div class="field">
+          <label>Arquivo de áudio ou vídeo (.mp3, .wav, .m4a, .ogg, .mp4)</label>
+          <div id="dropzone" class="dropzone" onclick="document.getElementById('voiceFile').click()">
+            <div>Clique para selecionar ou arraste o arquivo aqui</div>
+            <div id="selectedFileName" class="file-name">Nenhum arquivo selecionado</div>
+            <input type="file" id="voiceFile" accept="audio/*,video/*" />
+          </div>
+          <audio id="previewAudio" controls style="display:none; margin-top:8px;"></audio>
+        </div>
+
+        <div class="field">
+          <label for="voiceName">Nome da voz (sem espaços)</label>
+          <input type="text" id="voiceName" placeholder="ex: joao, maria, narrador" />
+        </div>
+
+        <div class="field">
+          <label for="refText">Transcrição exata do trecho falado (recomendado)</label>
+          <textarea id="refText" rows="3" placeholder="Escreva exatamente o que a pessoa diz nos 8–15 segundos do áudio..."></textarea>
+          <div class="hint">Informar a transcrição melhora bastante a fidelidade e pronúncia da clonagem.</div>
+        </div>
+
+        <div class="row field">
+          <div>
+            <label for="startSec">Início em segundos (opcional)</label>
+            <input type="number" id="startSec" step="0.1" min="0" placeholder="Automático" />
+          </div>
+          <div>
+            <label for="endSec">Fim em segundos (opcional)</label>
+            <input type="number" id="endSec" step="0.1" min="0" placeholder="Automático" />
+          </div>
+        </div>
+
+        <button id="btnUpload" onclick="uploadVoice()" style="width:100%;">Preparar e Salvar Voz</button>
+        <div id="uploadAlert" class="alert"></div>
+
+        <h2 style="margin-top:20px; font-size:0.96rem;">
+          <span>Vozes Salvas (<span id="voiceCount">0</span>)</span>
+        </h2>
+        <div id="voicesList" class="list">
+          <div class="empty">Nenhuma voz cadastrada ainda.</div>
+        </div>
+      </section>
+
+      <!-- DIREITA: GERAR ÁUDIO -->
+      <section class="card">
+        <h2><span>2. Gerar Fala com Voz Clonada</span></h2>
+
+        <div class="field">
+          <label for="voiceSelect">Escolha a voz</label>
+          <select id="voiceSelect">
+            <option value="">-- Cadastre uma voz ao lado primeiro --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="genText">Texto para a voz falar (<span id="charCount">0</span> caracteres)</label>
+          <textarea id="genText" rows="6" placeholder="Digite ou cole aqui o texto que deseja gerar com a voz clonada..."></textarea>
+          <div class="hint">Textos longos são divididos automaticamente por frases para manter o timbre estável.</div>
+        </div>
+
+        <div class="row-3 field">
+          <div>
+            <label for="genLang">Idioma</label>
+            <select id="genLang">
+              <option value="portuguese" selected>Português</option>
+              <option value="english">Inglês</option>
+              <option value="spanish">Espanhol</option>
+              <option value="french">Francês</option>
+              <option value="german">Alemão</option>
+              <option value="italian">Italiano</option>
+              <option value="japanese">Japonês</option>
+              <option value="korean">Coreano</option>
+              <option value="chinese">Chinês</option>
+              <option value="russian">Russo</option>
+            </select>
+          </div>
+          <div>
+            <label for="genFormat">Formato</label>
+            <select id="genFormat">
+              <option value="mp3" selected>MP3 (192k)</option>
+              <option value="wav">WAV (24kHz)</option>
+            </select>
+          </div>
+          <div>
+            <label for="genTemp">Temperatura (<span id="tempVal">0.30</span>)</label>
+            <input type="range" id="genTemp" min="0.05" max="1.0" step="0.05" value="0.3" style="width:100%; margin-top:8px;" />
+          </div>
+        </div>
+
+        <div class="row field">
+          <div>
+            <label for="genSeed">Seed (mesmo valor = resultado mais consistente)</label>
+            <div class="inline-actions">
+              <input type="number" id="genSeed" value="21" />
+              <button class="secondary sm" type="button" onclick="randomSeed()" title="Sortear seed">Aleatória</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button id="btnGenerate" onclick="generateAudio()" style="width:100%; padding:11px;">Gerar Áudio</button>
+          </div>
+        </div>
+
+        <div id="genAlert" class="alert"></div>
+        <div id="latestBox" style="display:none; margin-top:14px;" class="item">
+          <div class="item-top">
+            <span class="item-title" id="latestName"></span>
+            <a id="latestDl" class="dl" download>Baixar áudio</a>
+          </div>
+          <audio id="latestAudio" controls></audio>
+        </div>
+      </section>
+    </div>
+
+    <!-- SAÍDAS -->
+    <section class="card">
+      <h2>
+        <span>3. Áudios Gerados (<span id="outCount">0</span>)</span>
+        <button class="secondary sm" onclick="openFolder('saidas')">Abrir pasta saidas/</button>
+      </h2>
+      <div id="outputsList" class="list" style="max-height:360px;">
+        <div class="empty">Nenhum áudio gerado ainda.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let selectedFile = null;
+    let lastStatus = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showAlert(id, msg, type = "info") {
+      const el = $(id);
+      if (!msg) { el.className = "alert"; el.textContent = ""; return; }
+      el.className = "alert show " + type;
+      el.textContent = msg;
+    }
+
+    function randomSeed() {
+      $("genSeed").value = Math.floor(Math.random() * 99999) + 1;
+    }
+
+    $("genTemp").addEventListener("input", () => {
+      $("tempVal").textContent = parseFloat($("genTemp").value).toFixed(2);
+    });
+    $("genText").addEventListener("input", () => {
+      $("charCount").textContent = $("genText").value.length;
+    });
+
+    function handleFileSelect(file) {
+      if (!file) return;
+      selectedFile = file;
+      $("selectedFileName").textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      if (!$("voiceName").value.trim()) {
+        const clean = file.name.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 32);
+        $("voiceName").value = clean || "minha_voz";
+      }
+      const prev = $("previewAudio");
+      prev.src = URL.createObjectURL(file);
+      prev.style.display = "block";
+    }
+
+    $("voiceFile").addEventListener("change", (e) => handleFileSelect(e.target.files[0]));
+    const dz = $("dropzone");
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drag"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("drag");
+      if (e.dataTransfer.files.length) handleFileSelect(e.dataTransfer.files[0]);
+    });
+
+    async function refreshStatus() {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        lastStatus = data;
+        renderStatus(data);
+      } catch (err) {
+        $("statusDot").className = "dot error";
+        $("statusText").textContent = "Servidor offline";
+      }
+    }
+
+    function renderStatus(data) {
+      const st = data.engine_status;
+      const dot = $("statusDot");
+      const txt = $("statusText");
+      dot.className = "dot " + (st === "ready" ? "ready" : st === "starting" ? "starting" : st === "error" ? "error" : "");
+      const labels = { ready: "Motor Pronto", starting: "Carregando modelo...", stopped: "Motor Parado", error: "Erro no Motor" };
+      txt.textContent = labels[st] || st;
+
+      $("btnStart").style.display = st === "ready" ? "none" : "inline-block";
+      $("btnStart").disabled = st === "starting";
+      $("btnStop").style.display = (st === "ready" || st === "starting") ? "inline-block" : "none";
+
+      $("sysInfo").textContent =
+        `KoboldCpp: ${data.kobold_exe_ok ? "OK" : "AUSENTE"} • FFmpeg: ${data.ffmpeg_ok ? "OK" : "AUSENTE"} • Modelos: ${data.models.length}`;
+
+      if (data.engine_error) {
+        showAlert("globalAlert", "Erro no motor: " + data.engine_error, "err");
+      } else if (!data.kobold_exe_ok || !data.models.length) {
+        showAlert("globalAlert", "Verifique se koboldcpp-nocuda.exe e o modelo .gguf estão na pasta modelos/.", "err");
+      } else {
+        showAlert("globalAlert", "");
+      }
+
+      // Modelos
+      const mSel = $("engineModel");
+      const prevM = mSel.value || data.engine_model;
+      const mList = data.models.length ? data.models : ["(nenhum .gguf em modelos/)"];
+      if (mSel.options.length !== mList.length || [...mSel.options].some((o, i) => o.value !== mList[i])) {
+        mSel.innerHTML = mList.map((m) => `<option value="${m}">${m}</option>`).join("");
+        if (prevM && data.models.includes(prevM)) mSel.value = prevM;
+      }
+
+      // Vozes
+      const voices = data.voices || [];
+      $("voiceCount").textContent = voices.length;
+      const vSel = $("voiceSelect");
+      const prevV = vSel.value;
+      if (!voices.length) {
+        vSel.innerHTML = `<option value="">-- Cadastre uma voz ao lado primeiro --</option>`;
+        $("voicesList").innerHTML = `<div class="empty">Nenhuma voz cadastrada ainda.</div>`;
+      } else {
+        vSel.innerHTML = voices.map((v) => `<option value="${v.filename}">${v.name} (${v.duration_s}s)</option>`).join("");
+        if (prevV && voices.some((v) => v.filename === prevV)) vSel.value = prevV;
+        $("voicesList").innerHTML = voices.map((v) => `
+          <div class="item">
+            <div class="item-top">
+              <span class="item-title">${escapeHtml(v.name)}</span>
+              <span class="item-meta">${v.duration_s}s &bull; ${escapeHtml(v.filename)}</span>
+            </div>
+            <div class="item-meta">${v.reference_text ? "“" + escapeHtml(v.reference_text) + "”" : "Sem transcrição de referência"}</div>
+          </div>
+        `).join("");
+      }
+
+      // Saídas
+      const outs = data.outputs || [];
+      $("outCount").textContent = outs.length;
+      const outEl = $("outputsList");
+      const outKey = outs.map((o) => o.filename).join("|");
+      if (outEl.dataset.key !== outKey) {
+        outEl.dataset.key = outKey;
+        if (!outs.length) {
+          outEl.innerHTML = `<div class="empty">Nenhum áudio gerado ainda.</div>`;
+        } else {
+          outEl.innerHTML = outs.map((o) => `
+            <div class="item">
+              <div class="item-top">
+                <span class="item-title">${escapeHtml(o.filename)}</span>
+                <div class="inline-actions">
+                  <span class="item-meta">${o.size_kb} KB</span>
+                  <a class="dl" href="/saidas/${encodeURIComponent(o.filename)}" download>Baixar</a>
+                </div>
+              </div>
+              <audio controls preload="none" src="/saidas/${encodeURIComponent(o.filename)}"></audio>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function startEngine() {
+      $("btnStart").disabled = true;
+      showAlert("globalAlert", "Iniciando motor KoboldCpp e carregando modelo na memória (pode levar 10–30s)...", "info");
+      try {
+        const res = await fetch("/api/engine/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: $("engineMode").value,
+            model: $("engineModel").value,
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Falha ao iniciar motor.");
+        showAlert("globalAlert", data.status === "ready" ? "Motor pronto!" : "Motor iniciando...", "ok");
+      } catch (err) {
+        showAlert("globalAlert", err.message, "err");
+      } finally {
+        await refreshStatus();
+      }
+    }
+
+    async function stopEngine() {
+      await fetch("/api/engine/stop", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      showAlert("globalAlert", "Motor parado.", "info");
+      await refreshStatus();
+    }
+
+    async function uploadVoice() {
+      if (!selectedFile) {
+        showAlert("uploadAlert", "Selecione um arquivo de áudio ou vídeo primeiro.", "err");
+        return;
+      }
+      const name = $("voiceName").value.trim();
+      if (!name) {
+        showAlert("uploadAlert", "Informe um nome para a voz.", "err");
+        return;
+      }
+      $("btnUpload").disabled = true;
+      showAlert("uploadAlert", "Convertendo, limpando e preparando a voz...", "info");
+      try {
+        const headers = {
+          "X-Voice-Name": encodeURIComponent(name),
+          "X-Filename": encodeURIComponent(selectedFile.name),
+          "X-Ref-Text": encodeURIComponent($("refText").value.trim()),
+        };
+        if ($("startSec").value.trim()) headers["X-Start-Sec"] = $("startSec").value.trim();
+        if ($("endSec").value.trim()) headers["X-End-Sec"] = $("endSec").value.trim();
+
+        const res = await fetch("/api/upload-voice", {
+          method: "POST",
+          headers,
+          body: selectedFile,
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Erro ao preparar voz.");
+
+        showAlert("uploadAlert", `Voz "${data.voice.name}" pronta (${data.voice.duration_s}s)!`, "ok");
+        await refreshStatus();
+        $("voiceSelect").value = `${data.voice.name}.wav`;
+      } catch (err) {
+        showAlert("uploadAlert", err.message, "err");
+      } finally {
+        $("btnUpload").disabled = false;
+      }
+    }
+
+    async function generateAudio() {
+      const voice = $("voiceSelect").value;
+      const text = $("genText").value.trim();
+      if (!voice) {
+        showAlert("genAlert", "Selecione ou cadastre uma voz primeiro.", "err");
+        return;
+      }
+      if (!text) {
+        showAlert("genAlert", "Digite o texto que deseja gerar.", "err");
+        return;
+      }
+      $("btnGenerate").disabled = true;
+      showAlert("genAlert", "Gerando áudio com a voz clonada... aguarde (o motor liga automaticamente se estiver parado).", "info");
+      try {
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            voice,
+            text,
+            language: $("genLang").value,
+            temperature: parseFloat($("genTemp").value),
+            seed: parseInt($("genSeed").value || "21", 10),
+            format: $("genFormat").value,
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Erro na geração.");
+
+        const out = data.output;
+        showAlert("genAlert", `Áudio gerado: ${out.filename} (${out.duration_s}s em ${out.chunks} bloco(s))`, "ok");
+        const url = `/saidas/${encodeURIComponent(out.filename)}`;
+        $("latestName").textContent = `${out.filename} (${out.duration_s}s)`;
+        $("latestDl").href = url;
+        $("latestAudio").src = url;
+        $("latestBox").style.display = "flex";
+        $("latestAudio").play().catch(() => {});
+        await refreshStatus();
+      } catch (err) {
+        showAlert("genAlert", err.message, "err");
+      } finally {
+        $("btnGenerate").disabled = false;
+      }
+    }
+
+    async function openFolder(which) {
+      await fetch("/api/open-folder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ which }),
+      });
+    }
+
+    refreshStatus();
+    setInterval(refreshStatus, 4000);
+  </script>
+</body>
+</html>

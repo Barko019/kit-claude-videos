@@ -1,0 +1,37 @@
+{
+ "Claudio-ref_suspense": {
+  "mood": "suspense",
+  "text": "Ninguém sabia o que vinha pela frente. Em Melbourne, no grid, Jenson Button e Rubens Barrichello esperavam em silêncio. A Honda tinha ido embora, a Red Bull observava, e Ross Brawn guardava um segredo. Bruno Senna, sobrinho de Ayrton, quase ficou com a vaga. E o Rubinho sabia: em Interlagos, tudo seria decidido.",
+  "el_text": "Ninguém sabia o que vinha pela frente. Em Melbourne, no grid, Jenson Button e Rubens Barriquélo esperavam em silêncio. A Rônda tinha ido embora, a Red Bull observava, e Ross Bráun guardava um segredo. Bruno Senna, sobrinho de Ayrton, quase ficou com a vaga. E o Rubinho sabia: em Interlagos, tudo seria decidido."
+ },
+ "Claudio-ref_intenso": {
+  "mood": "intenso",
+  "text": "Pole position! Jenson Button dispara na frente, e Barrichello vem colado logo atrás! As equipes protestam, a FIA é chamada, mas Button não tira o pé: passa um, passa outro, e cruza a linha! Pole position e vitória!",
+  "el_text": "Pole position! Jenson Button dispara na frente, e Barriquélo vem colado logo atrás! As equipes protestam, a Fía é chamada, mas Button não tira o pé: passa um, passa outro, e cruza a linha! Pole position e vitória!"
+ },
+ "Claudio-ref_calmo": {
+  "mood": "calmo",
+  "text": "Vamos entender com calma. Em Brackley, a fábrica da Honda virou a Brawn GP, num management buyout. Em dois mil e nove, voltaram os slicks e apareceu o KERS. A FIA cuidava das regras, e o downforce mudava tudo. Depois, a Mercedes comprou a equipe. Em Silverstone e no Nürburgring, o frio atrapalhava.",
+  "el_text": "Vamos entender com calma. Em Brackley, a fábrica da Rônda virou a Bráun Gê Pê, num management buyout. Em dois mil e nove, voltaram os slicks e apareceu o Kérs. A Fía cuidava das regras, e o downforce mudava tudo. Depois, a Mercêdes comprou a equipe. Em Silverstone e no Nürburgring, o frio atrapalhava."
+ },
+ "Claudio-ref_padrao": {
+  "mood": "padrao",
+  "text": "Aqui no Além do Grid, a gente explica. A Honda estava na Fórmula Um por marketing, e a Brawn GP de Nick Fry e Ross Brawn nasceu ali. Rubens Barrichello, o Rubinho, foi ao pódio em Silverstone. Brawn, Toyota e Williams acharam a brecha, e a Virgin de Richard Branson apareceu no grid.",
+  "el_text": "Aqui no Além do Grid, a gente explica. A Rônda estava na Fórmula Um por marketing, e a Bráun Gê Pê de Nick Fry e Ross Bráun nasceu ali. Rubens Barriquélo, o Rubinho, foi ao pódio em Silverstone. Bráun, Toyota e Williams acharam a brecha, e a Vírdjin de Richard Branson apareceu no grid."
+ },
+ "Claudio-ref_epico": {
+  "mood": "epico",
+  "text": "Michael Schumacher venceu com a Benetton e com a Ferrari, guiado por Ross Brawn. Anos depois, Jenson Button foi campeão pela Brawn GP. Barrichello venceu em Valência e em Monza, contra a Red Bull de Sebastian Vettel. E dali nasceu a Mercedes de Lewis Hamilton.",
+  "el_text": "Michael Schumacher venceu com a Benetton e com a Ferrari, guiado por Ross Bráun. Anos depois, Jenson Button foi campeão pela Bráun Gê Pê. Barriquélo venceu em Valência e em Monza, contra a Red Bull de Sebastian Vettel. E dali nasceu a Mercêdes de Lewis Hamilton."
+ },
+ "Claudio-ref_surpresa": {
+  "mood": "surpresa",
+  "text": "Ninguém esperava por isso! A Honda simplesmente foi embora, assim, do nada! E o resultado? Muito mais downforce, uma vantagem absurda, e todo mundo de boca aberta!",
+  "el_text": "Ninguém esperava por isso! A Rônda simplesmente foi embora, assim, do nada! E o resultado? Muito mais downforce, uma vantagem absurda, e todo mundo de boca aberta!"
+ },
+ "Claudio-ref_duvida": {
+  "mood": "duvida",
+  "text": "E a FIA? Será que a FIA ia mesmo aceitar aquilo? Ou será que aquele difusor ia acabar proibido? Era genialidade, ou era jeitinho?",
+  "el_text": "E a Fía? Será que a Fía ia mesmo aceitar aquilo? Ou será que aquele difusor ia acabar proibido? Era genialidade, ou era jeitinho?"
+ }
+}

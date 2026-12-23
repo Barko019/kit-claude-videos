@@ -1,0 +1,4 @@
+Aqui ficam as vozes clonadas: um par de arquivos por voz.
+  minha_voz.wav  -> trecho de 8 a 15 segundos da voz, limpo
+  minha_voz.txt  -> o texto exato que foi falado nesse trecho
+O proprio clonador cria esses arquivos quando voce usa "Preparar e Salvar Voz".

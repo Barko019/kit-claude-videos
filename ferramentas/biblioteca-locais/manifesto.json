@@ -1,0 +1,280 @@
+{
+  "hdri": [
+    {
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "uso": "céu de dia com nuvens, só céu (pista, corrida de dia)",
+      "mood": "day_race"
+    },
+    {
+      "id": "kloofendal_43d_clear_puresky",
+      "uso": "céu limpo de sol forte, só céu",
+      "mood": "day_race"
+    },
+    {
+      "id": "rural_asphalt_road",
+      "uso": "estrada de asfalto no campo, dia",
+      "mood": "day_race"
+    },
+    {
+      "id": "overcast_soil_puresky",
+      "uso": "céu nublado cinza, só céu (pré-chuva)",
+      "mood": "rain_storm"
+    },
+    {
+      "id": "kloofendal_overcast_puresky",
+      "uso": "nublado claro, só céu",
+      "mood": "rain_storm"
+    },
+    {
+      "id": "approaching_storm",
+      "uso": "tempestade chegando, nuvens escuras",
+      "mood": "rain_storm"
+    },
+    {
+      "id": "metro_noord",
+      "uso": "cidade molhada à noite, chuva",
+      "mood": "rain_storm"
+    },
+    {
+      "id": "vignaioli_night",
+      "uso": "praça de cidade à noite, chão molhado com luzes",
+      "mood": "night_floodlit"
+    },
+    {
+      "id": "shanghai_bund",
+      "uso": "cidade grande à noite, prédios iluminados",
+      "mood": "night_floodlit"
+    },
+    {
+      "id": "moonless_golf",
+      "uso": "noite escura de céu estrelado, campo aberto",
+      "mood": "night_floodlit"
+    },
+    {
+      "id": "industrial_sunset_puresky",
+      "uso": "pôr do sol alaranjado, só céu",
+      "mood": "sunset_callback"
+    },
+    {
+      "id": "belfast_sunset_puresky",
+      "uso": "pôr do sol rosado, só céu",
+      "mood": "sunset_callback"
+    },
+    {
+      "id": "venice_sunset",
+      "uso": "rua antiga no pôr do sol",
+      "mood": "sunset_callback"
+    },
+    {
+      "id": "autoshop_01",
+      "uso": "oficina mecânica por dentro (box, garagem)",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "garage",
+      "uso": "garagem fechada com luz fria",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "skylit_garage",
+      "uso": "garagem grande com claraboia",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "parking_garage",
+      "uso": "estacionamento coberto de concreto",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "empty_warehouse_01",
+      "uso": "galpão vazio (fábrica, sede de equipe)",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "hangar_interior",
+      "uso": "hangar grande por dentro",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "studio_small_09",
+      "uso": "estúdio fotográfico neutro (apresentar objeto/carro)",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "photo_studio_loft_hall",
+      "uso": "estúdio amplo com janelas",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "neon_photostudio",
+      "uso": "estúdio com luzes neon coloridas",
+      "mood": "night_floodlit"
+    },
+    {
+      "id": "wide_street_01",
+      "uso": "avenida larga de cidade, dia",
+      "mood": "day_race"
+    },
+    {
+      "id": "potsdamer_platz",
+      "uso": "cruzamento de cidade grande, nublado",
+      "mood": "rain_storm"
+    },
+    {
+      "id": "lilienstein",
+      "uso": "floresta e campo no fim de tarde",
+      "mood": "sunset_callback"
+    },
+    {
+      "id": "misty_pines",
+      "uso": "floresta de pinheiros com neblina (suspense)",
+      "mood": "rain_storm"
+    },
+    {
+      "id": "white_chapel",
+      "uso": "capela branca por dentro (canal cristão)",
+      "mood": "garage_glossy"
+    },
+    {
+      "id": "afrikaans_church_interior",
+      "uso": "igreja por dentro com bancos",
+      "mood": "garage_glossy"
+    }
+  ],
+  "textura": [
+    {
+      "id": "asphalt_02",
+      "uso": "asfalto de pista/estrada"
+    },
+    {
+      "id": "aerial_asphalt_01",
+      "uso": "asfalto visto de cima com faixa"
+    },
+    {
+      "id": "concrete_floor_worn_001",
+      "uso": "piso de concreto gasto (box, galpão)"
+    },
+    {
+      "id": "concrete_floor_02",
+      "uso": "piso de concreto liso"
+    },
+    {
+      "id": "metal_plate",
+      "uso": "chapa de metal (piso de box, rampa)"
+    },
+    {
+      "id": "rubber_tiles",
+      "uso": "piso emborrachado"
+    },
+    {
+      "id": "red_brick",
+      "uso": "parede de tijolo vermelho"
+    },
+    {
+      "id": "painted_plaster_wall",
+      "uso": "parede pintada"
+    },
+    {
+      "id": "wood_floor",
+      "uso": "assoalho de madeira (casa, igreja)"
+    },
+    {
+      "id": "laminate_floor_02",
+      "uso": "piso laminado (escritório, casa)"
+    },
+    {
+      "id": "floor_tiles_06",
+      "uso": "piso de azulejo"
+    },
+    {
+      "id": "large_grey_tiles",
+      "uso": "piso de placas cinza grandes"
+    },
+    {
+      "id": "aerial_grass_rock",
+      "uso": "grama com pedras (área de escape, campo)"
+    },
+    {
+      "id": "forrest_ground_01",
+      "uso": "chão de floresta com folhas"
+    },
+    {
+      "id": "coast_sand_rocks_02",
+      "uso": "areia com pedras (caixa de brita, praia)"
+    },
+    {
+      "id": "rocky_terrain_02",
+      "uso": "terreno de pedra"
+    }
+  ],
+  "modelo": [
+    {
+      "id": "street_lamp_01",
+      "uso": "poste de luz de rua"
+    },
+    {
+      "id": "modular_electricity_poles",
+      "uso": "postes de energia"
+    },
+    {
+      "id": "modular_chainlink_fence",
+      "uso": "alambrado (cerca de pista)"
+    },
+    {
+      "id": "Barrel_01",
+      "uso": "tambor de metal"
+    },
+    {
+      "id": "wooden_crate_01",
+      "uso": "caixote de madeira"
+    },
+    {
+      "id": "cardboard_box_01",
+      "uso": "caixa de papelão"
+    },
+    {
+      "id": "steel_frame_shelves_01",
+      "uso": "estante de aço (oficina)"
+    },
+    {
+      "id": "Drill_01",
+      "uso": "furadeira (oficina)"
+    },
+    {
+      "id": "power_box_01",
+      "uso": "caixa elétrica de parede"
+    },
+    {
+      "id": "utility_box_02",
+      "uso": "armário técnico de rua"
+    },
+    {
+      "id": "WetFloorSign_01",
+      "uso": "placa de piso molhado"
+    },
+    {
+      "id": "covered_car",
+      "uso": "carro coberto com lona (mistério, garagem)"
+    },
+    {
+      "id": "wooden_table_02",
+      "uso": "mesa de madeira"
+    },
+    {
+      "id": "plastic_monobloc_chair_01",
+      "uso": "cadeira de plástico"
+    },
+    {
+      "id": "Sofa_01",
+      "uso": "sofá"
+    },
+    {
+      "id": "modern_ceiling_lamp_01",
+      "uso": "luminária de teto"
+    },
+    {
+      "id": "boulder_01",
+      "uso": "pedra grande"
+    }
+  ]
+}
